@@ -48,8 +48,9 @@ export interface TeamGame {
   final: { bets: Record<string, number>; stage: 'bets' | 'question' | 'judge'; results: Record<string, boolean | null> }
 }
 
-export const TEAM_EMOJI = ['🦃', '🎃', '🥧', '🌽', '🍂', '🍁']
-export const TEAM_COLORS = ['#d97732', '#526b45', '#873f3f', '#b8862f', '#754c24', '#3e7c6a']
+export const MAX_TEAMS = 10
+export const TEAM_EMOJI = ['🦃', '🎃', '🥧', '🌽', '🍁', '🍎', '🥔', '🍗', '🌰', '🍂']
+export const TEAM_COLORS = ['#d97732', '#526b45', '#873f3f', '#b8862f', '#754c24', '#3e7c6a', '#c2453d', '#3e5f7a', '#7a5c99', '#8a6d3b']
 
 const PROFILE = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('profile')?.replace(/[^\w-]/g, '').slice(0, 24) : ''
 const KEY = PROFILE ? `thanksgiving-quest:team:v1:${PROFILE}` : 'thanksgiving-quest:team:v1'
@@ -171,7 +172,7 @@ function reducer(s: TeamGame, a: TeamAction): TeamGame {
     case 'toHub':
       return { ...s, phase: 'setup' }
     case 'addTeam':
-      if (s.teams.length >= 6) return s
+      if (s.teams.length >= MAX_TEAMS) return s
       return { ...s, teams: [...s.teams, makeTeam(s.teams.length, a.name)] }
     case 'removeTeam':
       if (s.teams.length <= 2) return s

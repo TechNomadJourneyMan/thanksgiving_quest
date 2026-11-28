@@ -7,7 +7,7 @@ import { useUI } from '../app/uiContext'
 import { LangToggle, SoundToggle } from '../components/HUD'
 import { QRButton } from '../components/ShareQR'
 import { BOARD, FINAL_ROUND, TOTAL_CELLS, cellId, type BoardCategory, type BoardQuestion } from '../content/jeopardy'
-import { useTeamGame, type Team, type TeamAction, type TeamGame } from '../team/teamStore'
+import { MAX_TEAMS, useTeamGame, type Team, type TeamAction, type TeamGame } from '../team/teamStore'
 import { AnimatedNumber } from '../components/ui/bits'
 import { Modal } from '../components/ui/Modal'
 import { sfx } from '../game/sound'
@@ -17,8 +17,8 @@ import { memeBus } from '../game/bus'
 import { JourneyLevel, JourneyMap, JourneyPodium } from './TeamJourney'
 
 const DEFAULT_NAMES: Record<'en' | 'ru', string[]> = {
-  en: ['Turkeys', 'Pumpkins', 'Pies', 'Cranberries', 'Maple Leaves', 'Corn Cobs'],
-  ru: ['Индейки', 'Тыквы', 'Пироги', 'Клюква', 'Кленовые листья', 'Кукуруза'],
+  en: ['Turkeys', 'Pumpkins', 'Pies', 'Corn Cobs', 'Maple Leaves', 'Apples', 'Potatoes', 'Drumsticks', 'Acorns', 'Falling Leaves'],
+  ru: ['Индейки', 'Тыквы', 'Пироги', 'Кукуруза', 'Кленовые листья', 'Яблоки', 'Картошки', 'Ножки', 'Жёлуди', 'Листопад'],
 }
 
 const L = {
@@ -187,7 +187,7 @@ function Setup({ game, dispatch }: P) {
             </li>
           ))}
         </ul>
-        {game.teams.length < 6 && (
+        {game.teams.length < MAX_TEAMS && (
           <button className="mt-3 btn btn-secondary" onClick={() => dispatch({ type: 'addTeam', name: DEFAULT_NAMES[lang][game.teams.length] ?? `Team ${game.teams.length + 1}` })}>
             <UserPlus size={18} /> {tx(L.addTeam)}
           </button>
@@ -271,6 +271,10 @@ const SCORE_COLS: Record<number, string> = {
   4: 'grid-cols-2 sm:grid-cols-4',
   5: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
   6: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6',
+  7: 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-7',
+  8: 'grid-cols-2 sm:grid-cols-4',
+  9: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+  10: 'grid-cols-2 sm:grid-cols-5',
 }
 
 function Scoreboard({ game, dispatch, compact = false }: P & { compact?: boolean }) {
@@ -284,7 +288,7 @@ function Scoreboard({ game, dispatch, compact = false }: P & { compact?: boolean
           <motion.div
             key={t.id}
             layout
-            className="relative rounded-2xl px-3 py-2.5 sm:py-3 border-[3px] bg-cream text-ink"
+            className={`relative rounded-2xl px-3 border-[3px] bg-cream text-ink ${game.teams.length > 6 ? 'py-1.5' : 'py-2.5 sm:py-3'}`}
             style={{ borderColor: t.color, boxShadow: `0 5px 0 ${t.color}` }}
           >
             {top > 0 && t.score === top && <Crown size={22} className="absolute -top-3 -right-2 text-gold fill-gold drop-shadow" />}
@@ -292,7 +296,7 @@ function Scoreboard({ game, dispatch, compact = false }: P & { compact?: boolean
               <span className="text-2xl">{t.emoji}</span>
               <span className="font-black truncate text-[15px] sm:text-base">{t.name}</span>
             </div>
-            <AnimatedNumber value={t.score} className={`block font-black tabular-nums ${compact ? 'text-2xl' : 'text-3xl sm:text-4xl'} ${t.score < 0 ? 'text-burgundy' : ''}`} />
+            <AnimatedNumber value={t.score} className={`block font-black tabular-nums ${compact || game.teams.length > 6 ? 'text-2xl' : 'text-3xl sm:text-4xl'} ${t.score < 0 ? 'text-burgundy' : ''}`} />
             {adjusting && (
               <div className="mt-1 flex gap-1.5">
                 <button className="icon-btn !w-9 !h-9" onClick={() => dispatch({ type: 'score', changes: { [t.id]: -100 } })} aria-label="−100">
