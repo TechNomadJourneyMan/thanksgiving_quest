@@ -107,7 +107,7 @@ export function ShareQRContent() {
             className="btn btn-primary !py-2"
             onClick={() => navigator.share({ title: 'Thanksgiving Quest', url }).catch(() => undefined)}
           >
-            <Share2 size={18} /> {t('share')}
+            <Share2 size={18} /> {tx({ en: 'Share link', ru: 'Поделиться ссылкой' })}
           </button>
         )}
       </div>
