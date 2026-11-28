@@ -55,6 +55,10 @@ npm run build      # production-сборка в dist/
 
 `?profile=имя` в адресе даёт отдельный слот сохранения (например, для нескольких игроков на одном устройстве).
 
+## Публикация на Netlify
+
+В репозитории есть `netlify.toml`, поэтому достаточно: Netlify → **Add new site → Import an existing project → GitHub → thanksgiving_quest**. Команда сборки (`npm run build`) и папка (`dist`) подставятся сами. QR-код в игре автоматически будет вести на адрес сайта на Netlify.
+
 ## Публикация на GitHub Pages
 
 В репозитории есть workflow `.github/workflows/deploy.yml`. Чтобы он заработал, включите **Settings → Pages → Source: GitHub Actions** — после этого каждый пуш в `main` публикует игру, а QR-код автоматически указывает на публичный адрес.
